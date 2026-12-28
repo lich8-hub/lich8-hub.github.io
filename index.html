@@ -2,1238 +2,1129 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PROJECT // 27</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aniv10000</title>
 
 <style>
-:root{
-  --bg:#050914;
-  --panel:#0b1222;
-  --line:#263b5f;
-  --cyan:#58f3ff;
-  --cyan2:#0bc7d8;
-  --blue:#7aa7ff;
-  --text:#eaf5ff;
-  --muted:#8ea3bd;
-  --danger:#ff5d83;
+*{
+    box-sizing:border-box;
 }
 
-*{box-sizing:border-box}
-
 html,body{
-  margin:0;
-  min-height:100%;
-  background:var(--bg);
-  color:var(--text);
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans JP",monospace;
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100%;
+    background:#050505;
+    color:#d8d8d8;
+    font-family:
+        "Courier New",
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        monospace;
 }
 
 body{
-  overflow-x:hidden;
-}
-
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background:
-    linear-gradient(rgba(88,243,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(88,243,255,.025) 1px,transparent 1px);
-  background-size:28px 28px;
-  z-index:-2;
-}
-
-body:after{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background:repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 3px,
-    rgba(255,255,255,.018) 4px
-  );
-  z-index:20;
-  mix-blend-mode:screen;
-}
-
-.wrap{
-  width:min(920px,calc(100% - 28px));
-  margin:auto;
-  padding:28px 0 60px;
-}
-
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-  padding:0 0 16px;
-  margin-bottom:28px;
-}
-
-.logo{
-  letter-spacing:.18em;
-  color:var(--cyan);
-  font-size:13px;
-}
-
-.status{
-  font-size:10px;
-  color:#6f89a8;
-  letter-spacing:.12em;
+    overflow-x:hidden;
 }
 
 .screen{
-  display:none;
+    display:none;
+    min-height:100vh;
+    padding:28px 18px 60px;
 }
 
 .screen.active{
-  display:block;
+    display:block;
 }
 
-.eyebrow{
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:.2em;
-  margin-bottom:14px;
+.container{
+    width:100%;
+    max-width:720px;
+    margin:0 auto;
 }
 
-.title{
-  font-size:clamp(25px,7vw,48px);
-  letter-spacing:.08em;
-  line-height:1.15;
-  margin:0 0 14px;
-  text-shadow:0 0 20px rgba(99,231,255,.25);
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    text-align:center;
+    margin-bottom:35px;
 }
 
-.sub{
-  color:var(--muted);
-  line-height:1.8;
-  font-size:13px;
+.logo{
+    font-size:30px;
+    letter-spacing:5px;
+    font-weight:bold;
+    color:#fff;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 15px rgba(255,255,255,.3);
 }
 
-.panel{
-  border:1px solid var(--line);
-  background:rgba(8,15,29,.78);
-  box-shadow:
-    0 0 30px rgba(42,103,180,.08),
-    inset 0 0 30px rgba(99,231,255,.025);
-  padding:22px;
-  margin-top:24px;
-  position:relative;
+.subtitle{
+    margin-top:8px;
+    font-size:11px;
+    letter-spacing:3px;
+    color:#777;
 }
 
-.panel:before{
-  content:"";
-  position:absolute;
-  top:-1px;
-  left:16px;
-  width:70px;
-  border-top:2px solid var(--cyan);
+/* =========================
+   TERMINAL
+========================= */
+
+.terminal{
+    border:1px solid #333;
+    background:#080808;
+    padding:20px;
+    box-shadow:
+        0 0 20px rgba(255,255,255,.03),
+        inset 0 0 30px rgba(255,255,255,.02);
 }
 
-label{
-  display:block;
-  color:#9db4ce;
-  font-size:11px;
-  margin-bottom:9px;
-  letter-spacing:.08em;
+.terminal-title{
+    font-size:11px;
+    color:#666;
+    margin-bottom:20px;
+    letter-spacing:2px;
 }
 
-input{
-  width:100%;
-  background:#050b16;
-  border:1px solid #315079;
-  color:white;
-  padding:14px 13px;
-  font:inherit;
-  outline:none;
+.line{
+    color:#777;
+    font-size:12px;
+    margin:7px 0;
 }
 
-input:focus{
-  border-color:var(--cyan);
-  box-shadow:0 0 14px rgba(99,231,255,.15);
-}
-
-button{
-  width:100%;
-  margin-top:12px;
-  background:linear-gradient(90deg,#0b2840,#123d57);
-  border:1px solid var(--cyan);
-  color:var(--cyan);
-  padding:14px;
-  font:inherit;
-  letter-spacing:.12em;
-  cursor:pointer;
-}
-
-button:hover{
-  background:#16465e;
-  box-shadow:0 0 18px rgba(99,231,255,.18);
-}
-
-.err{
-  color:var(--danger);
-  font-size:11px;
-  min-height:18px;
-  margin-top:10px;
-}
-
-.puzzle-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
-  margin-top:22px;
-}
-
-.q{
-  padding:18px;
-  border:1px solid #263b5f;
-  background:rgba(5,10,20,.72);
-}
-
-.qhead{
-  display:flex;
-  justify-content:space-between;
-  color:var(--cyan);
-  font-size:12px;
-  margin-bottom:16px;
-}
-
-.cross{
-  display:grid;
-  grid-template-columns:1fr 46px 1fr;
-  grid-template-rows:46px 46px 46px;
-  gap:5px;
-  align-items:center;
-  justify-items:center;
-  margin:6px auto 15px;
-  max-width:240px;
-}
-
-.cell{
-  width:42px;
-  height:42px;
-  border:1px solid #46658f;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:21px;
-  background:#07101e;
-}
-
-.c1{grid-column:2;grid-row:1}
-.c2{grid-column:1;grid-row:2}
-.cc{
-  grid-column:2;
-  grid-row:2;
-  border-color:var(--cyan);
-  box-shadow:0 0 12px rgba(99,231,255,.12)
-}
-.c3{grid-column:3;grid-row:2}
-.c4{grid-column:2;grid-row:3}
-
-.qwords{
-  font-size:10px;
-  color:#718aa8;
-  line-height:1.8;
-  text-align:center;
-}
-
-.meta{
-  margin-top:28px;
-  text-align:center;
-  border:1px dashed #3a5d86;
-  padding:24px 14px;
-  background:rgba(4,10,19,.55);
-}
-
-.datehint{
-  font-size:11px;
-  color:var(--cyan);
-  letter-spacing:.1em;
-  margin-bottom:14px;
-}
-
-.blanks{
-  font-size:clamp(24px,7vw,42px);
-  letter-spacing:.22em;
-  margin:8px 0 20px;
-}
-
-.tiny{
-  font-size:9px;
-  color:#7e96b1;
-  letter-spacing:.12em;
-}
-
-.answerline{
-  margin-top:10px;
-  font-size:14px;
-}
-
-.places{
-  display:grid;
-  gap:10px;
-  margin:20px 0;
-}
-
-.place{
-  display:flex;
-  gap:14px;
-  align-items:center;
-  border:1px solid #2b4163;
-  padding:14px;
-  background:#060c17;
-}
-
-.badge{
-  color:var(--cyan);
-  min-width:25px;
-}
-
-.place span:last-child{
-  font-size:14px;
-}
-
-.finalclue{
-  font-size:clamp(22px,6vw,38px);
-  letter-spacing:.12em;
-  text-align:center;
-  margin:28px 0;
-  color:var(--cyan);
-  text-shadow:0 0 16px rgba(99,231,255,.2);
-}
-
-.note{
-  font-size:11px;
-  color:#7188a4;
-  line-height:1.8;
-}
-
-/* LOGIN */
-
-.terminal-card{
-  max-width:520px;
-  margin:10vh auto 0;
-  padding:30px 24px;
-  border:1px solid var(--line);
-  background:linear-gradient(
-    145deg,
-    rgba(9,24,39,.94),
-    rgba(4,11,19,.92)
-  );
-  box-shadow:
-    0 0 35px rgba(88,243,255,.08),
-    inset 0 0 35px rgba(88,243,255,.025);
-  position:relative;
-}
-
-.terminal-card:before,
-.terminal-card:after{
-  content:"";
-  position:absolute;
-  width:18px;
-  height:18px;
-  border-color:var(--cyan);
-  border-style:solid;
-  opacity:.75;
-}
-
-.terminal-card:before{
-  left:-1px;
-  top:-1px;
-  border-width:1px 0 0 1px;
-}
-
-.terminal-card:after{
-  right:-1px;
-  bottom:-1px;
-  border-width:0 1px 1px 0;
-}
-
-.terminal-card .eyebrow{
-  font-size:11px;
-  letter-spacing:3px;
-  color:var(--cyan);
-  opacity:.8;
-  margin-bottom:22px;
-}
-
-.terminal-card h1{
-  font-size:clamp(25px,8vw,42px);
-  letter-spacing:5px;
-  margin:0 0 12px;
-  text-shadow:0 0 18px rgba(88,243,255,.35);
-}
-
-.lead{
-  line-height:1.9;
-  color:#c7d8df;
-  margin:0 0 20px;
-}
-
-.notice{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  border:1px solid rgba(255,196,75,.35);
-  background:rgba(255,196,75,.045);
-  padding:13px 14px;
-  margin:0 0 22px;
-  color:#d9d8ca;
-  font-size:12px;
-  line-height:1.7;
-}
-
-.notice-mark{
-  display:inline-grid;
-  place-items:center;
-  width:18px;
-  height:18px;
-  border:1px solid #e2c35b;
-  color:#e2c35b;
-  flex:none;
-}
-
-.terminal-card label{
-  display:block;
-  font-size:11px;
-  letter-spacing:1px;
-  color:#7fa7b2;
-  margin-bottom:8px;
-}
-
-.code-input{
-  width:100%;
-  box-sizing:border-box;
-  text-align:center;
-  font:inherit;
-  font-size:30px;
-  letter-spacing:12px;
-  color:var(--cyan);
-  background:#02070d;
-  border:1px solid rgba(88,243,255,.38);
-  padding:13px 10px;
-  outline:none;
-  caret-color:var(--cyan);
-  box-shadow:inset 0 0 20px rgba(0,0,0,.35);
-}
-
-.code-input:focus{
-  border-color:var(--cyan);
-  box-shadow:
-    0 0 18px rgba(88,243,255,.12),
-    inset 0 0 20px rgba(0,0,0,.35);
-}
-
-.primary-btn{
-  width:100%;
-  margin-top:14px;
-  padding:14px 18px;
-  background:rgba(88,243,255,.08);
-  color:var(--cyan);
-  border:1px solid rgba(88,243,255,.55);
-  font:inherit;
-  font-weight:700;
-  letter-spacing:2px;
-  cursor:pointer;
-  transition:.18s;
-}
-
-.primary-btn:hover,
-.primary-btn:active{
-  background:rgba(88,243,255,.16);
-  box-shadow:0 0 22px rgba(88,243,255,.12);
-}
-
-.primary-btn span{
-  float:right;
-  font-size:20px;
-  line-height:12px;
+.command{
+    color:#aaa;
 }
 
 .message{
-  min-height:20px;
-  margin-top:13px;
-  text-align:center;
-  font-size:11px;
-  letter-spacing:1px;
+    margin:25px 0;
+    line-height:1.9;
+    font-size:14px;
 }
 
-.message.success{
-  color:#7dffb0;
-  text-shadow:0 0 12px rgba(125,255,176,.35);
+/* =========================
+   INPUT
+========================= */
+
+input{
+    width:100%;
+    background:#000;
+    border:1px solid #555;
+    color:#fff;
+    padding:14px;
+    font-family:inherit;
+    font-size:16px;
+    outline:none;
+    text-align:center;
 }
 
-.message.error{
-  color:#ff7180;
-  text-shadow:0 0 12px rgba(255,113,128,.3);
+input:focus{
+    border-color:#aaa;
+    box-shadow:0 0 10px rgba(255,255,255,.1);
 }
 
-/* NAZO KAImei OVERLAY */
+.code-input{
+    font-size:25px;
+    letter-spacing:12px;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    background:#111;
+    border:1px solid #555;
+    color:#ddd;
+    font-family:inherit;
+    font-size:13px;
+    letter-spacing:2px;
+    cursor:pointer;
+}
+
+button:active{
+    background:#222;
+}
+
+.warning{
+    margin-top:10px;
+    color:#777;
+    font-size:11px;
+    line-height:1.7;
+    text-align:center;
+}
+
+.error{
+    color:#aaa;
+    font-size:12px;
+    text-align:center;
+    margin-top:14px;
+    min-height:18px;
+}
+
+/* =========================
+   PUZZLE 1
+========================= */
+
+.section-title{
+    text-align:center;
+    font-size:18px;
+    letter-spacing:4px;
+    margin-bottom:30px;
+    color:#eee;
+}
+
+.section-subtitle{
+    text-align:center;
+    color:#666;
+    font-size:11px;
+    margin-top:-20px;
+    margin-bottom:30px;
+}
+
+.wadoka{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+@media(max-width:560px){
+    .wadoka{
+        grid-template-columns:1fr;
+    }
+}
+
+.question{
+    border:1px solid #333;
+    padding:18px 12px 20px;
+    background:#090909;
+}
+
+.q-number{
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+    color:#fff;
+    margin-bottom:15px;
+    letter-spacing:3px;
+}
+
+.q-grid{
+    display:grid;
+    grid-template-columns:1fr 70px 1fr;
+    grid-template-rows:48px 70px 48px;
+    align-items:center;
+    justify-items:center;
+    position:relative;
+}
+
+.char{
+    font-size:24px;
+    color:#bbb;
+}
+
+.center{
+    grid-column:2;
+    grid-row:2;
+    width:62px;
+    height:62px;
+    border:1px solid #aaa;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    color:#fff;
+    background:#050505;
+}
+
+.top{
+    grid-column:2;
+    grid-row:1;
+}
+
+.left{
+    grid-column:1;
+    grid-row:2;
+}
+
+.right{
+    grid-column:3;
+    grid-row:2;
+}
+
+.bottom{
+    grid-column:2;
+    grid-row:3;
+}
+
+/* 読む方向の矢印 */
+.arrow{
+    position:absolute;
+    color:#666;
+    font-size:16px;
+    pointer-events:none;
+}
+
+.arrow-top{
+    top:2px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.arrow-right{
+    right:4px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.arrow-bottom{
+    bottom:2px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.arrow-left{
+    left:4px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+.instruction{
+    margin-top:35px;
+    border-top:1px solid #292929;
+    padding-top:28px;
+    text-align:center;
+}
+
+.datehint{
+    font-size:11px;
+    color:#777;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.date{
+    font-size:30px;
+    letter-spacing:7px;
+    color:#fff;
+    margin-bottom:18px;
+}
+
+.meta-text{
+    font-size:13px;
+    color:#aaa;
+    margin-bottom:14px;
+}
+
+.meta-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.meta-box{
+    width:48px;
+    height:48px;
+    border:1px solid #777;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    color:#fff;
+}
+
+.meta-arrow{
+    color:#666;
+    font-size:20px;
+}
+
+.unused{
+    margin-top:28px;
+}
+
+.tiny{
+    font-size:10px;
+    color:#666;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+
+.final-phrase{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:nowrap;
+    white-space:nowrap;
+}
+
+.final-phrase span{
+    font-size:25px;
+    color:#fff;
+}
+
+.final-phrase .small{
+    font-size:16px;
+    color:#aaa;
+}
+
+/* =========================
+   PUZZLE 2
+========================= */
+
+.locations{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:30px;
+}
+
+.location{
+    border:1px solid #333;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:#090909;
+}
+
+.location-letter{
+    width:38px;
+    height:38px;
+    border:1px solid #666;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    color:#fff;
+    flex-shrink:0;
+}
+
+.location-name{
+    font-size:17px;
+    color:#ddd;
+}
+
+.location-note{
+    font-size:10px;
+    color:#666;
+    margin-left:auto;
+}
+
+/* =========================
+   PUZZLE 3
+========================= */
+
+.final-box{
+    border:1px solid #444;
+    padding:35px 20px;
+    text-align:center;
+    margin-top:35px;
+}
+
+.final-box-title{
+    font-size:12px;
+    color:#666;
+    letter-spacing:3px;
+    margin-bottom:25px;
+}
+
+.bed{
+    font-size:38px;
+    color:#fff;
+    letter-spacing:7px;
+}
+
+.final-message{
+    margin-top:25px;
+    color:#888;
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* =========================
+   NAZO KAImei OVERLAY
+========================= */
 
 #nazoOverlay{
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#02060c;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transition:opacity .25s ease;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:#000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
 }
 
 #nazoOverlay.show{
-  opacity:1;
-  visibility:visible;
+    display:flex;
 }
 
-.nazo-grid{
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(rgba(88,243,255,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(88,243,255,.035) 1px,transparent 1px);
-  background-size:32px 32px;
-  animation:gridMove .8s linear infinite;
+.system-message{
+    color:#666;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+    animation:blink .8s infinite;
 }
 
-@keyframes gridMove{
-  from{transform:translateY(0)}
-  to{transform:translateY(32px)}
-}
-
-.nazo-content{
-  position:relative;
-  text-align:center;
-  width:100%;
-}
-
-.nazo-line{
-  width:0;
-  height:1px;
-  margin:0 auto 28px;
-  background:var(--cyan);
-  box-shadow:0 0 18px var(--cyan);
-  transition:width .35s ease;
-}
-
-#nazoOverlay.show .nazo-line{
-  width:min(70vw,420px);
-}
-
-.nazo-small{
-  font-size:11px;
-  letter-spacing:5px;
-  color:var(--cyan);
-  opacity:0;
-  transform:translateY(10px);
-}
-
-.nazo-main{
-  margin-top:14px;
-  font-size:clamp(42px,14vw,86px);
-  font-weight:700;
-  letter-spacing:.15em;
-  color:#eaffff;
-  text-shadow:
-    0 0 8px rgba(88,243,255,.9),
-    0 0 28px rgba(88,243,255,.5),
-    0 0 60px rgba(88,243,255,.25);
-  opacity:0;
-  transform:scale(.82);
-}
-
-#nazoOverlay.show .nazo-small{
-  animation:nazoSmall .35s .25s forwards;
-}
-
-#nazoOverlay.show .nazo-main{
-  animation:nazoMain .55s .38s forwards;
-}
-
-@keyframes nazoSmall{
-  to{
-    opacity:.8;
-    transform:translateY(0);
-  }
-}
-
-@keyframes nazoMain{
-  0%{
+.nazo{
+    color:#fff;
+    font-size:50px;
+    font-weight:bold;
+    letter-spacing:12px;
     opacity:0;
-    transform:scale(.82);
-    filter:blur(8px);
-  }
-  60%{
-    opacity:1;
-    transform:scale(1.05);
-    filter:blur(0);
-  }
-  100%{
-    opacity:1;
-    transform:scale(1);
-    filter:blur(0);
-  }
+    transform:scale(.7);
+    animation:nazoIn 1s forwards;
+    text-shadow:
+        0 0 8px #fff,
+        0 0 25px rgba(255,255,255,.5);
 }
 
-@media(max-width:650px){
-  .puzzle-grid{
-    grid-template-columns:1fr;
-  }
-
-  .wrap{
-    width:min(100% - 20px,920px);
-    padding-top:20px;
-  }
-
-  .panel{
-    padding:17px;
-  }
-
-  .status{
-    display:none;
-  }
+@keyframes nazoIn{
+    0%{
+        opacity:0;
+        transform:scale(.7);
+    }
+    60%{
+        opacity:1;
+        transform:scale(1.1);
+    }
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
 }
 
-@media(max-width:600px){
-  .terminal-card{
-    margin:5vh 16px 0;
-    padding:25px 18px;
-  }
+@keyframes blink{
+    0%,100%{opacity:.3}
+    50%{opacity:1}
+}
 
-  .code-input{
-    font-size:27px;
-    letter-spacing:9px;
-  }
+@media(max-width:500px){
+    .nazo{
+        font-size:38px;
+        letter-spacing:7px;
+    }
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    margin-top:45px;
+    text-align:center;
+    font-size:9px;
+    color:#333;
+    letter-spacing:2px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="wrap">
-
-<header>
-  <div class="logo">PROJECT27</div>
-  <div class="status" id="status">SECURE CHANNEL // LOCKED</div>
-</header>
-
-<!-- LOGIN -->
+<!-- =========================================
+     LOGIN
+========================================= -->
 
 <section id="login" class="screen active">
+    <div class="container">
 
-  <div class="terminal-card">
+        <div class="header">
+            <div class="logo">Aniv10000</div>
+            <div class="subtitle">PERSONAL PUZZLE SYSTEM</div>
+        </div>
 
-    <div class="eyebrow">INITIALIZATION</div>
+        <div class="terminal">
 
-    <h1>ACCESS<br>PROTOCOL</h1>
+            <div class="terminal-title">
+                SYSTEM / AUTHENTICATION
+            </div>
 
-    <p class="lead">
-      認証コードを入力してください。<br>
-      この先には、あなたの記憶を鍵にした謎が待っています。
-    </p>
+            <div class="line">
+                &gt; INITIALIZING...
+            </div>
 
-    <div class="notice">
-      <span class="notice-mark">!</span>
-      <span>
-        注意：数字4桁のみ入力できます。<br>
-        あなたの旧姓フルネームを数字4桁で入力してください。
-      </span>
+            <div class="line">
+                &gt; USER IDENTIFICATION REQUIRED
+            </div>
+
+            <div class="message">
+                この先に進むには、<br>
+                あなたにしか分からない数字を入力してください。
+            </div>
+
+            <label for="name" class="warning">
+                あなたの旧姓フルネームを数字4桁で入力してください
+            </label>
+
+            <input
+                id="name"
+                class="code-input"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="0000"
+            >
+
+            <div class="warning">
+                ※数字4桁のみ入力できます
+            </div>
+
+            <button onclick="login()">
+                AUTHENTICATE
+            </button>
+
+            <div id="loginMsg" class="error"></div>
+
+        </div>
+
+        <div class="footer">
+            Aniv10000 / SYSTEM ONLINE
+        </div>
+
     </div>
+</section>
 
-    <label for="name">
-      あなたの旧姓フルネームを数字4桁で入力
-    </label>
 
-    <input
-      id="name"
-      class="code-input"
-      type="text"
-      inputmode="numeric"
-      pattern="[0-9]*"
-      maxlength="4"
-      autocomplete="off"
-      placeholder="____"
-      aria-label="数字4桁"
-    >
+<!-- =========================================
+     PUZZLE 1
+========================================= -->
 
-    <button id="loginBtn" class="primary-btn">
-      AUTHENTICATE <span>→</span>
-    </button>
+<section id="puzzle1" class="screen">
+    <div class="container">
 
-    <div id="loginErr" class="message"></div>
+        <div class="header">
+            <div class="logo">Aniv10000</div>
+            <div class="subtitle">PUZZLE 01</div>
+        </div>
 
-  </div>
+        <div class="section-title">
+            和同開珎
+        </div>
+
+        <div class="section-subtitle">
+            4つの漢字を解き、指示に従え
+        </div>
+
+        <div class="wadoka">
+
+            <!-- 中 → 5 -->
+            <div class="question">
+
+                <div class="q-number">5</div>
+
+                <div class="q-grid">
+
+                    <div class="char top">央</div>
+                    <div class="char left">集</div>
+
+                    <div class="center">□</div>
+
+                    <div class="char right">断</div>
+                    <div class="char bottom">水</div>
+
+                    <div class="arrow arrow-top">↓</div>
+                    <div class="arrow arrow-right">←</div>
+                    <div class="arrow arrow-bottom">↑</div>
+                    <div class="arrow arrow-left">→</div>
+
+                </div>
+            </div>
+
+
+            <!-- 冷 → 6 -->
+            <div class="question">
+
+                <div class="q-number">6</div>
+
+                <div class="q-grid">
+
+                    <div class="char top">却</div>
+                    <div class="char left">寒</div>
+
+                    <div class="center">□</div>
+
+                    <div class="char right">房</div>
+                    <div class="char bottom">水</div>
+
+                    <div class="arrow arrow-top">↓</div>
+                    <div class="arrow arrow-right">←</div>
+                    <div class="arrow arrow-bottom">↑</div>
+                    <div class="arrow arrow-left">→</div>
+
+                </div>
+            </div>
+
+
+            <!-- 蔵 → 2 -->
+            <div class="question">
+
+                <div class="q-number">2</div>
+
+                <div class="q-grid">
+
+                    <div class="char top">書</div>
+                    <div class="char left">秘</div>
+
+                    <div class="center">□</div>
+
+                    <div class="char right">酒</div>
+                    <div class="char bottom">冷</div>
+
+                    <div class="arrow arrow-top">↓</div>
+                    <div class="arrow arrow-right">←</div>
+                    <div class="arrow arrow-bottom">↑</div>
+                    <div class="arrow arrow-left">→</div>
+
+                </div>
+            </div>
+
+
+            <!-- 庫 → 7 -->
+            <div class="question">
+
+                <div class="q-number">7</div>
+
+                <div class="q-grid">
+
+                    <div class="char top">車</div>
+                    <div class="char left">倉</div>
+
+                    <div class="center">□</div>
+
+                    <div class="char right">金</div>
+                    <div class="char bottom">在</div>
+
+                    <div class="arrow arrow-top">↓</div>
+                    <div class="arrow arrow-right">←</div>
+                    <div class="arrow arrow-bottom">↑</div>
+                    <div class="arrow arrow-left">→</div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- META -->
+        <div class="instruction">
+
+            <div class="datehint">
+                初めて出会った日
+            </div>
+
+            <div class="date">
+                6 / 27
+            </div>
+
+            <div class="meta-text">
+                数字を使って、対応する漢字を順番に選べ
+            </div>
+
+            <div class="meta-row">
+
+                <div class="meta-box">6</div>
+
+                <div class="meta-arrow">→</div>
+
+                <div class="meta-box">?</div>
+
+                <div class="meta-box">2</div>
+
+                <div class="meta-arrow">→</div>
+
+                <div class="meta-box">?</div>
+
+                <div class="meta-box">7</div>
+
+                <div class="meta-arrow">→</div>
+
+                <div class="meta-box">?</div>
+
+            </div>
+
+
+            <div class="unused">
+
+                <div class="tiny">
+                    使われていない漢字
+                </div>
+
+                <div class="meta-box" style="margin:0 auto;">
+                    ?
+                </div>
+
+            </div>
+
+
+            <div class="final-phrase">
+                <span>冷</span>
+                <span>蔵</span>
+                <span>庫</span>
+                <span class="small">の</span>
+                <span>中</span>
+                <span class="small">を見よ</span>
+            </div>
+
+        </div>
+
+
+        <div class="terminal" style="margin-top:35px;">
+
+            <div class="terminal-title">
+                FINAL ANSWER
+            </div>
+
+            <input
+                id="answer1"
+                type="text"
+                autocomplete="off"
+                placeholder="答えを入力"
+            >
+
+            <button onclick="checkPuzzle1()">
+                SUBMIT
+            </button>
+
+            <div id="puzzle1Msg" class="error"></div>
+
+        </div>
+
+        <div class="footer">
+            PUZZLE 01 / END
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================
+     PUZZLE 2
+========================================= -->
+
+<section id="puzzle2" class="screen">
+
+    <div class="container">
+
+        <div class="header">
+            <div class="logo">Aniv10000</div>
+            <div class="subtitle">PUZZLE 02</div>
+        </div>
+
+        <div class="section-title">
+            MEMORY
+        </div>
+
+        <div class="message" style="text-align:center;">
+            次の5つの場所について、<br>
+            それぞれの場所での思い出を思い出しながら、<br>
+            一緒に行った順に並べよ。
+        </div>
+
+        <div class="locations">
+
+            <div class="location">
+                <div class="location-letter">A</div>
+                <div class="location-name">水道橋</div>
+            </div>
+
+            <div class="location">
+                <div class="location-letter">B</div>
+                <div class="location-name">溝の口</div>
+            </div>
+
+            <div class="location">
+                <div class="location-letter">C</div>
+                <div class="location-name">白浜</div>
+            </div>
+
+            <div class="location">
+                <div class="location-letter">D</div>
+                <div class="location-name">三河島</div>
+            </div>
+
+            <div class="location">
+                <div class="location-letter">E</div>
+                <div class="location-name">池袋</div>
+            </div>
+
+        </div>
+
+
+        <div class="terminal">
+
+            <div class="terminal-title">
+                ANSWER
+            </div>
+
+            <input
+                id="answer2"
+                type="text"
+                maxlength="3"
+                autocomplete="off"
+                placeholder="例：ABC"
+            >
+
+            <button onclick="checkPuzzle2()">
+                SUBMIT
+            </button>
+
+            <div id="puzzle2Msg" class="error"></div>
+
+        </div>
+
+        <div class="footer">
+            PUZZLE 02 / END
+        </div>
+
+    </div>
 
 </section>
 
 
-<!-- PUZZLE 01 -->
+<!-- =========================================
+     PUZZLE 3
+========================================= -->
 
-<section id="p1" class="screen">
+<section id="puzzle3" class="screen">
 
-  <div class="eyebrow">PUZZLE 01 // KANJI MATRIX</div>
+    <div class="container">
 
-  <h1 class="title">和同開珎</h1>
+        <div class="header">
+            <div class="logo">Aniv10000</div>
+            <div class="subtitle">FINAL LOCATION</div>
+        </div>
 
-  <p class="sub">
-    中央の□に入る漢字を答えよ。<br>
-    上下左右の漢字と組み合わせて、四つの熟語が成立する。
-  </p>
+        <div class="final-box">
 
-  <div class="puzzle-grid">
+            <div class="final-box-title">
+                SYSTEM MESSAGE
+            </div>
 
-    <div class="q">
-      <div class="qhead">
-        <span>NODE 01</span>
-        <span>◆ 6</span>
-      </div>
+            <div class="bed">
+                「BED」の裏
+            </div>
 
-      <div class="cross">
-        <div class="cell c1">却</div>
-        <div class="cell c2">寒</div>
-        <div class="cell cc">□</div>
-        <div class="cell c3">房</div>
-        <div class="cell c4">水</div>
-      </div>
+            <div class="final-message">
+                最後の謎は、ここにはない。<br>
+                実際の場所を探せ。
+            </div>
 
-      <div class="qwords">
-        冷却 / 寒冷 / 冷房 / 冷水
-      </div>
+        </div>
+
+        <div class="footer">
+            GAME COMPLETE
+        </div>
+
     </div>
-
-
-    <div class="q">
-      <div class="qhead">
-        <span>NODE 02</span>
-        <span>◆ 2</span>
-      </div>
-
-      <div class="cross">
-        <div class="cell c1">書</div>
-        <div class="cell c2">秘</div>
-        <div class="cell cc">□</div>
-        <div class="cell c3">酒</div>
-        <div class="cell c4">冷</div>
-      </div>
-
-      <div class="qwords">
-        蔵書 / 秘蔵 / 酒蔵 / 冷蔵
-      </div>
-    </div>
-
-
-    <div class="q">
-      <div class="qhead">
-        <span>NODE 03</span>
-        <span>◆ 7</span>
-      </div>
-
-      <div class="cross">
-        <div class="cell c1">車</div>
-        <div class="cell c2">倉</div>
-        <div class="cell cc">□</div>
-        <div class="cell c3">金</div>
-        <div class="cell c4">在</div>
-      </div>
-
-      <div class="qwords">
-        車庫 / 倉庫 / 金庫 / 在庫
-      </div>
-    </div>
-
-
-    <div class="q">
-      <div class="qhead">
-        <span>NODE 04</span>
-        <span>◆ 5</span>
-      </div>
-
-      <div class="cross">
-        <div class="cell c1">央</div>
-        <div class="cell c2">集</div>
-        <div class="cell cc">□</div>
-        <div class="cell c3">断</div>
-        <div class="cell c4">水</div>
-      </div>
-
-      <div class="qwords">
-        中央 / 集中 / 中断 / 水中
-      </div>
-    </div>
-
-  </div>
-
-
-  <div class="meta">
-
-    <div class="datehint">
-      初めて出会った日
-    </div>
-
-    <div class="blanks">
-      □ □ □
-    </div>
-
-    <div class="tiny">
-      の
-    </div>
-
-    <div class="tiny" style="margin-top:16px">
-      使われていない漢字
-    </div>
-
-    <div class="blanks" style="font-size:30px">
-      □
-    </div>
-
-    <div class="tiny">
-      を見よ
-    </div>
-
-  </div>
-
-
-  <div class="panel">
-
-    <label for="p1ans">
-      導き出した場所を入力
-    </label>
-
-    <input
-      id="p1ans"
-      autocomplete="off"
-      placeholder="場所を入力"
-    >
-
-    <button id="p1btn">
-      VERIFY
-    </button>
-
-    <div id="p1err" class="message"></div>
-
-  </div>
 
 </section>
 
 
-<!-- PUZZLE 02 -->
-
-<section id="p2" class="screen">
-
-  <div class="eyebrow">PUZZLE 02 // MEMORY LOG</div>
-
-  <h1 class="title">
-    MEMORY<br>SEQUENCE
-  </h1>
-
-  <p class="sub">
-    次の5つの場所について、<br>
-    <strong>
-      それぞれの場所での思い出を思い出しながら、<br>
-      一緒に行った順に並べよ。
-    </strong>
-  </p>
-
-  <div class="places">
-
-    <div class="place">
-      <span class="badge">A</span>
-      <span>水道橋</span>
-    </div>
-
-    <div class="place">
-      <span class="badge">B</span>
-      <span>溝の口</span>
-    </div>
-
-    <div class="place">
-      <span class="badge">C</span>
-      <span>白浜</span>
-    </div>
-
-    <div class="place">
-      <span class="badge">D</span>
-      <span>三河島</span>
-    </div>
-
-    <div class="place">
-      <span class="badge">E</span>
-      <span>池袋</span>
-    </div>
-
-  </div>
-
-
-  <div class="panel">
-
-    <label for="p2ans">
-      一緒に行った順（3文字）
-    </label>
-
-    <input
-      id="p2ans"
-      maxlength="3"
-      autocomplete="off"
-      placeholder="例：ABC"
-    >
-
-    <button id="p2btn">
-      VERIFY
-    </button>
-
-    <div id="p2err" class="message"></div>
-
-  </div>
-
-</section>
-
-
-<!-- FINAL -->
-
-<section id="p3" class="screen">
-
-  <div class="eyebrow">ACCESS RESULT</div>
-
-  <h1 class="title">
-    TARGET<br>IDENTIFIED
-  </h1>
-
-  <div class="panel">
-
-    <p class="sub">
-      導き出された場所：
-    </p>
-
-    <div class="finalclue">
-      「BED」の裏
-    </div>
-
-    <p class="note">
-      この画面の先には進む必要はありません。<br>
-      現実の場所を探してください。
-    </p>
-
-  </div>
-
-</section>
-
-</div>
-
-
-<!-- ナゾ解明演出 -->
+<!-- =========================================
+     NAZO KAI MEI
+========================================= -->
 
 <div id="nazoOverlay">
 
-  <div class="nazo-grid"></div>
-
-  <div class="nazo-content">
-
-    <div class="nazo-line"></div>
-
-    <div class="nazo-small">
-      SYSTEM MESSAGE
+    <div class="system-message">
+        SYSTEM MESSAGE
     </div>
 
-    <div class="nazo-main">
-      ナゾ解明
+    <div class="nazo">
+        ナゾ解明
     </div>
-
-  </div>
 
 </div>
 
 
 <script>
 
-/* =========================
-   基本設定
-========================= */
+/* =========================================
+   SETTINGS
+========================================= */
 
 const correctName = "3273";
 
 
-/* =========================
-   画面切り替え
-========================= */
+/* =========================================
+   SCREEN CONTROL
+========================================= */
 
-function show(id){
+function showScreen(id){
 
-  document
-    .querySelectorAll(".screen")
-    .forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
 
-  const target = document.getElementById(id);
+    document.getElementById(id).classList.add("active");
 
-  if(target){
-    target.classList.add("active");
-  }
-
-  window.scrollTo({
-    top:0,
-    behavior:"instant"
-  });
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
+    });
 }
 
 
-/* =========================
-   ナゾ解明演出
-========================= */
+/* =========================================
+   NAZO KAI MEI
+========================================= */
 
 function nazoKaiMei(nextScreen){
 
-  const overlay = document.getElementById("nazoOverlay");
+    const overlay = document.getElementById("nazoOverlay");
 
-  overlay.classList.add("show");
-
-  /*
-   * 「ナゾ解明」が表示されてから
-   * 次の画面へ移動
-   */
-
-  setTimeout(() => {
-
-    show(nextScreen);
+    overlay.classList.add("show");
 
     setTimeout(() => {
-      overlay.classList.remove("show");
-    }, 150);
 
-  }, 1500);
+        overlay.classList.remove("show");
 
+        if(nextScreen){
+            showScreen(nextScreen);
+        }
+
+    },1500);
 }
 
 
-/* =========================
+/* =========================================
    LOGIN
-========================= */
-
-const loginInput = document.getElementById("name");
-const loginBtn = document.getElementById("loginBtn");
-const loginMsg = document.getElementById("loginErr");
-
-
-/*
- * 数字以外を自動削除
- * 最大4桁
- */
-
-loginInput.addEventListener("input", () => {
-
-  loginInput.value =
-    loginInput.value
-      .replace(/[^0-9]/g,"")
-      .slice(0,4);
-
-  loginMsg.textContent = "";
-  loginMsg.className = "message";
-
-});
-
-
-/*
- * 認証
- */
+========================================= */
 
 function login(){
 
-  const code = loginInput.value;
+    const input = document.getElementById("name");
+    const msg = document.getElementById("loginMsg");
 
-  if(!/^\d{4}$/.test(code)){
+    const value = input.value;
 
-    loginMsg.textContent =
-      "4桁の数字を入力してください。";
+    if(value === correctName){
 
-    loginMsg.className =
-      "message error";
+        msg.textContent = "";
 
-    return;
-  }
+        nazoKaiMei("puzzle1");
 
+    }else{
 
-  if(code === correctName){
+        msg.textContent = "認証に失敗しました。もう一度入力してください。";
 
-    loginMsg.textContent =
-      "ACCESS GRANTED";
+        input.value = "";
+        input.focus();
 
-    loginMsg.className =
-      "message success";
-
-    document.getElementById("status").textContent =
-      "SECURE CHANNEL // ONLINE";
-
-
-    setTimeout(() => {
-
-      nazoKaiMei("p1");
-
-    },500);
-
-  }else{
-
-    loginMsg.textContent =
-      "ACCESS DENIED // CODE NOT RECOGNIZED";
-
-    loginMsg.className =
-      "message error";
-
-  }
-
+    }
 }
 
 
-/*
- * Enterキー
- */
+/* 数字以外を入力できないようにする */
 
-loginInput.addEventListener("keydown",(e)=>{
+document.getElementById("name").addEventListener("input", function(){
 
-  if(e.key === "Enter"){
-    login();
-  }
-
-});
-
-loginBtn.addEventListener("click",login);
-
-
-/* =========================
-   PUZZLE 01
-========================= */
-
-const p1Input = document.getElementById("p1ans");
-const p1Btn = document.getElementById("p1btn");
-const p1Msg = document.getElementById("p1err");
-
-
-function checkP1(){
-
-  const v =
-    p1Input.value
-      .trim()
-      .replace(/\s/g,"");
-
-
-  if(
-    v === "冷蔵庫の中" ||
-    v === "冷蔵庫"
-  ){
-
-    p1Msg.textContent =
-      "ANSWER CONFIRMED";
-
-    p1Msg.className =
-      "message success";
-
-
-    setTimeout(() => {
-
-      nazoKaiMei("p2");
-
-    },450);
-
-
-  }else{
-
-    p1Msg.textContent =
-      "SIGNAL ERROR // 導き出した場所をもう一度確認してください。";
-
-    p1Msg.className =
-      "message error";
-
-  }
-
-}
-
-p1Btn.addEventListener("click",checkP1);
-
-p1Input.addEventListener("keydown",(e)=>{
-
-  if(e.key === "Enter"){
-    checkP1();
-  }
+    this.value = this.value
+        .replace(/[^0-9]/g,"")
+        .slice(0,4);
 
 });
 
 
-/* =========================
-   PUZZLE 02
-========================= */
+/* Enterでログイン */
 
-const p2Input = document.getElementById("p2ans");
-const p2Btn = document.getElementById("p2btn");
-const p2Msg = document.getElementById("p2err");
+document.getElementById("name").addEventListener("keydown",function(e){
 
-
-/*
- * 小文字を大文字へ変換
- */
-
-p2Input.addEventListener("input",()=>{
-
-  p2Input.value =
-    p2Input.value
-      .toUpperCase()
-      .replace(/[^A-E]/g,"")
-      .slice(0,3);
-
-  p2Msg.textContent = "";
-  p2Msg.className = "message";
+    if(e.key === "Enter"){
+        login();
+    }
 
 });
 
 
-function checkP2(){
+/* =========================================
+   PUZZLE 1
+========================================= */
 
-  const v =
-    p2Input.value
-      .trim()
-      .toUpperCase();
+function checkPuzzle1(){
 
+    const input = document.getElementById("answer1");
+    const msg = document.getElementById("puzzle1Msg");
 
-  if(v === "BED"){
+    const value = input.value
+        .replace(/\s/g,"")
+        .replace(/　/g,"");
 
-    p2Msg.textContent =
-      "SEQUENCE CONFIRMED";
+    if(value === "冷蔵庫の中" || value === "冷蔵庫"){
 
-    p2Msg.className =
-      "message success";
+        msg.textContent = "";
 
+        nazoKaiMei("puzzle2");
 
-    setTimeout(() => {
+    }else{
 
-      nazoKaiMei("p3");
+        msg.textContent = "まだ答えが違うようです。";
 
-    },450);
-
-
-  }else{
-
-    p2Msg.textContent =
-      "SEQUENCE ERROR // 思い出をたどって並べ直してください。";
-
-    p2Msg.className =
-      "message error";
-
-  }
-
+    }
 }
 
-p2Btn.addEventListener("click",checkP2);
 
-p2Input.addEventListener("keydown",(e)=>{
+/* EnterでPuzzle1 */
 
-  if(e.key === "Enter"){
-    checkP2();
-  }
+document.getElementById("answer1").addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+        checkPuzzle1();
+    }
+
+});
+
+
+/* =========================================
+   PUZZLE 2
+========================================= */
+
+function checkPuzzle2(){
+
+    const input = document.getElementById("answer2");
+    const msg = document.getElementById("puzzle2Msg");
+
+    const value = input.value
+        .toUpperCase()
+        .replace(/[^A-E]/g,"")
+        .slice(0,3);
+
+    input.value = value;
+
+    if(value === "BED"){
+
+        msg.textContent = "";
+
+        nazoKaiMei("puzzle3");
+
+    }else{
+
+        msg.textContent = "順番をもう一度考えてみよう。";
+
+    }
+}
+
+
+/* EnterでPuzzle2 */
+
+document.getElementById("answer2").addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+        checkPuzzle2();
+    }
 
 });
 
