@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PROJECT // 27</title>
+
+<style>
+:root{
+  --bg:#050914;
+  --panel:#0b1222;
+  --line:#263b5f;
+  --cyan:#58f3ff;
+  --cyan2:#0bc7d8;
+  --blue:#7aa7ff;
+  --text:#eaf5ff;
+  --muted:#8ea3bd;
+  --danger:#ff5d83;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans JP",monospace;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(88,243,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(88,243,255,.025) 1px,transparent 1px);
+  background-size:28px 28px;
+  z-index:-2;
+}
+
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    rgba(255,255,255,.018) 4px
+  );
+  z-index:20;
+  mix-blend-mode:screen;
+}
+
+.wrap{
+  width:min(920px,calc(100% - 28px));
+  margin:auto;
+  padding:28px 0 60px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:0 0 16px;
+  margin-bottom:28px;
+}
+
+.logo{
+  letter-spacing:.18em;
+  color:var(--cyan);
+  font-size:13px;
+}
+
+.status{
+  font-size:10px;
+  color:#6f89a8;
+  letter-spacing:.12em;
+}
+
+.screen{
+  display:none;
+}
+
+.screen.active{
+  display:block;
+}
+
+.eyebrow{
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:.2em;
+  margin-bottom:14px;
+}
+
+.title{
+  font-size:clamp(25px,7vw,48px);
+  letter-spacing:.08em;
+  line-height:1.15;
+  margin:0 0 14px;
+  text-shadow:0 0 20px rgba(99,231,255,.25);
+}
+
+.sub{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:13px;
+}
+
+.panel{
+  border:1px solid var(--line);
+  background:rgba(8,15,29,.78);
+  box-shadow:
+    0 0 30px rgba(42,103,180,.08),
+    inset 0 0 30px rgba(99,231,255,.025);
+  padding:22px;
+  margin-top:24px;
+  position:relative;
+}
+
+.panel:before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:16px;
+  width:70px;
+  border-top:2px solid var(--cyan);
+}
+
+label{
+  display:block;
+  color:#9db4ce;
+  font-size:11px;
+  margin-bottom:9px;
+  letter-spacing:.08em;
+}
+
+input{
+  width:100%;
+  background:#050b16;
+  border:1px solid #315079;
+  color:white;
+  padding:14px 13px;
+  font:inherit;
+  outline:none;
+}
+
+input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 14px rgba(99,231,255,.15);
+}
+
+button{
+  width:100%;
+  margin-top:12px;
+  background:linear-gradient(90deg,#0b2840,#123d57);
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  padding:14px;
+  font:inherit;
+  letter-spacing:.12em;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#16465e;
+  box-shadow:0 0 18px rgba(99,231,255,.18);
+}
+
+.err{
+  color:var(--danger);
+  font-size:11px;
+  min-height:18px;
+  margin-top:10px;
+}
+
+.puzzle-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:22px;
+}
+
+.q{
+  padding:18px;
+  border:1px solid #263b5f;
+  background:rgba(5,10,20,.72);
+}
+
+.qhead{
+  display:flex;
+  justify-content:space-between;
+  color:var(--cyan);
+  font-size:12px;
+  margin-bottom:16px;
+}
+
+.cross{
+  display:grid;
+  grid-template-columns:1fr 46px 1fr;
+  grid-template-rows:46px 46px 46px;
+  gap:5px;
+  align-items:center;
+  justify-items:center;
+  margin:6px auto 15px;
+  max-width:240px;
+}
+
+.cell{
+  width:42px;
+  height:42px;
+  border:1px solid #46658f;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:21px;
+  background:#07101e;
+}
+
+.c1{grid-column:2;grid-row:1}
+.c2{grid-column:1;grid-row:2}
+.cc{
+  grid-column:2;
+  grid-row:2;
+  border-color:var(--cyan);
+  box-shadow:0 0 12px rgba(99,231,255,.12)
+}
+.c3{grid-column:3;grid-row:2}
+.c4{grid-column:2;grid-row:3}
+
+.qwords{
+  font-size:10px;
+  color:#718aa8;
+  line-height:1.8;
+  text-align:center;
+}
+
+.meta{
+  margin-top:28px;
+  text-align:center;
+  border:1px dashed #3a5d86;
+  padding:24px 14px;
+  background:rgba(4,10,19,.55);
+}
+
+.datehint{
+  font-size:11px;
+  color:var(--cyan);
+  letter-spacing:.1em;
+  margin-bottom:14px;
+}
+
+.blanks{
+  font-size:clamp(24px,7vw,42px);
+  letter-spacing:.22em;
+  margin:8px 0 20px;
+}
+
+.tiny{
+  font-size:9px;
+  color:#7e96b1;
+  letter-spacing:.12em;
+}
+
+.answerline{
+  margin-top:10px;
+  font-size:14px;
+}
+
+.places{
+  display:grid;
+  gap:10px;
+  margin:20px 0;
+}
+
+.place{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  border:1px solid #2b4163;
+  padding:14px;
+  background:#060c17;
+}
+
+.badge{
+  color:var(--cyan);
+  min-width:25px;
+}
+
+.place span:last-child{
+  font-size:14px;
+}
+
+.finalclue{
+  font-size:clamp(22px,6vw,38px);
+  letter-spacing:.12em;
+  text-align:center;
+  margin:28px 0;
+  color:var(--cyan);
+  text-shadow:0 0 16px rgba(99,231,255,.2);
+}
+
+.note{
+  font-size:11px;
+  color:#7188a4;
+  line-height:1.8;
+}
+
+/* LOGIN */
+
+.terminal-card{
+  max-width:520px;
+  margin:10vh auto 0;
+  padding:30px 24px;
+  border:1px solid var(--line);
+  background:linear-gradient(
+    145deg,
+    rgba(9,24,39,.94),
+    rgba(4,11,19,.92)
+  );
+  box-shadow:
+    0 0 35px rgba(88,243,255,.08),
+    inset 0 0 35px rgba(88,243,255,.025);
+  position:relative;
+}
+
+.terminal-card:before,
+.terminal-card:after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  border-color:var(--cyan);
+  border-style:solid;
+  opacity:.75;
+}
+
+.terminal-card:before{
+  left:-1px;
+  top:-1px;
+  border-width:1px 0 0 1px;
+}
+
+.terminal-card:after{
+  right:-1px;
+  bottom:-1px;
+  border-width:0 1px 1px 0;
+}
+
+.terminal-card .eyebrow{
+  font-size:11px;
+  letter-spacing:3px;
+  color:var(--cyan);
+  opacity:.8;
+  margin-bottom:22px;
+}
+
+.terminal-card h1{
+  font-size:clamp(25px,8vw,42px);
+  letter-spacing:5px;
+  margin:0 0 12px;
+  text-shadow:0 0 18px rgba(88,243,255,.35);
+}
+
+.lead{
+  line-height:1.9;
+  color:#c7d8df;
+  margin:0 0 20px;
+}
+
+.notice{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  border:1px solid rgba(255,196,75,.35);
+  background:rgba(255,196,75,.045);
+  padding:13px 14px;
+  margin:0 0 22px;
+  color:#d9d8ca;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.notice-mark{
+  display:inline-grid;
+  place-items:center;
+  width:18px;
+  height:18px;
+  border:1px solid #e2c35b;
+  color:#e2c35b;
+  flex:none;
+}
+
+.terminal-card label{
+  display:block;
+  font-size:11px;
+  letter-spacing:1px;
+  color:#7fa7b2;
+  margin-bottom:8px;
+}
+
+.code-input{
+  width:100%;
+  box-sizing:border-box;
+  text-align:center;
+  font:inherit;
+  font-size:30px;
+  letter-spacing:12px;
+  color:var(--cyan);
+  background:#02070d;
+  border:1px solid rgba(88,243,255,.38);
+  padding:13px 10px;
+  outline:none;
+  caret-color:var(--cyan);
+  box-shadow:inset 0 0 20px rgba(0,0,0,.35);
+}
+
+.code-input:focus{
+  border-color:var(--cyan);
+  box-shadow:
+    0 0 18px rgba(88,243,255,.12),
+    inset 0 0 20px rgba(0,0,0,.35);
+}
+
+.primary-btn{
+  width:100%;
+  margin-top:14px;
+  padding:14px 18px;
+  background:rgba(88,243,255,.08);
+  color:var(--cyan);
+  border:1px solid rgba(88,243,255,.55);
+  font:inherit;
+  font-weight:700;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.18s;
+}
+
+.primary-btn:hover,
+.primary-btn:active{
+  background:rgba(88,243,255,.16);
+  box-shadow:0 0 22px rgba(88,243,255,.12);
+}
+
+.primary-btn span{
+  float:right;
+  font-size:20px;
+  line-height:12px;
+}
+
+.message{
+  min-height:20px;
+  margin-top:13px;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.message.success{
+  color:#7dffb0;
+  text-shadow:0 0 12px rgba(125,255,176,.35);
+}
+
+.message.error{
+  color:#ff7180;
+  text-shadow:0 0 12px rgba(255,113,128,.3);
+}
+
+/* NAZO KAImei OVERLAY */
+
+#nazoOverlay{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#02060c;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+
+#nazoOverlay.show{
+  opacity:1;
+  visibility:visible;
+}
+
+.nazo-grid{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(rgba(88,243,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(88,243,255,.035) 1px,transparent 1px);
+  background-size:32px 32px;
+  animation:gridMove .8s linear infinite;
+}
+
+@keyframes gridMove{
+  from{transform:translateY(0)}
+  to{transform:translateY(32px)}
+}
+
+.nazo-content{
+  position:relative;
+  text-align:center;
+  width:100%;
+}
+
+.nazo-line{
+  width:0;
+  height:1px;
+  margin:0 auto 28px;
+  background:var(--cyan);
+  box-shadow:0 0 18px var(--cyan);
+  transition:width .35s ease;
+}
+
+#nazoOverlay.show .nazo-line{
+  width:min(70vw,420px);
+}
+
+.nazo-small{
+  font-size:11px;
+  letter-spacing:5px;
+  color:var(--cyan);
+  opacity:0;
+  transform:translateY(10px);
+}
+
+.nazo-main{
+  margin-top:14px;
+  font-size:clamp(42px,14vw,86px);
+  font-weight:700;
+  letter-spacing:.15em;
+  color:#eaffff;
+  text-shadow:
+    0 0 8px rgba(88,243,255,.9),
+    0 0 28px rgba(88,243,255,.5),
+    0 0 60px rgba(88,243,255,.25);
+  opacity:0;
+  transform:scale(.82);
+}
+
+#nazoOverlay.show .nazo-small{
+  animation:nazoSmall .35s .25s forwards;
+}
+
+#nazoOverlay.show .nazo-main{
+  animation:nazoMain .55s .38s forwards;
+}
+
+@keyframes nazoSmall{
+  to{
+    opacity:.8;
+    transform:translateY(0);
+  }
+}
+
+@keyframes nazoMain{
+  0%{
+    opacity:0;
+    transform:scale(.82);
+    filter:blur(8px);
+  }
+  60%{
+    opacity:1;
+    transform:scale(1.05);
+    filter:blur(0);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+    filter:blur(0);
+  }
+}
+
+@media(max-width:650px){
+  .puzzle-grid{
+    grid-template-columns:1fr;
+  }
+
+  .wrap{
+    width:min(100% - 20px,920px);
+    padding-top:20px;
+  }
+
+  .panel{
+    padding:17px;
+  }
+
+  .status{
+    display:none;
+  }
+}
+
+@media(max-width:600px){
+  .terminal-card{
+    margin:5vh 16px 0;
+    padding:25px 18px;
+  }
+
+  .code-input{
+    font-size:27px;
+    letter-spacing:9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="logo">PROJECT27</div>
+  <div class="status" id="status">SECURE CHANNEL // LOCKED</div>
+</header>
+
+<!-- LOGIN -->
+
+<section id="login" class="screen active">
+
+  <div class="terminal-card">
+
+    <div class="eyebrow">INITIALIZATION</div>
+
+    <h1>ACCESS<br>PROTOCOL</h1>
+
+    <p class="lead">
+      認証コードを入力してください。<br>
+      この先には、あなたの記憶を鍵にした謎が待っています。
+    </p>
+
+    <div class="notice">
+      <span class="notice-mark">!</span>
+      <span>
+        注意：数字4桁のみ入力できます。<br>
+        あなたの旧姓フルネームを数字4桁で入力してください。
+      </span>
+    </div>
+
+    <label for="name">
+      あなたの旧姓フルネームを数字4桁で入力
+    </label>
+
+    <input
+      id="name"
+      class="code-input"
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      maxlength="4"
+      autocomplete="off"
+      placeholder="____"
+      aria-label="数字4桁"
+    >
+
+    <button id="loginBtn" class="primary-btn">
+      AUTHENTICATE <span>→</span>
+    </button>
+
+    <div id="loginErr" class="message"></div>
+
+  </div>
+
+</section>
+
+
+<!-- PUZZLE 01 -->
+
+<section id="p1" class="screen">
+
+  <div class="eyebrow">PUZZLE 01 // KANJI MATRIX</div>
+
+  <h1 class="title">和同開珎</h1>
+
+  <p class="sub">
+    中央の□に入る漢字を答えよ。<br>
+    上下左右の漢字と組み合わせて、四つの熟語が成立する。
+  </p>
+
+  <div class="puzzle-grid">
+
+    <div class="q">
+      <div class="qhead">
+        <span>NODE 01</span>
+        <span>◆ 6</span>
+      </div>
+
+      <div class="cross">
+        <div class="cell c1">却</div>
+        <div class="cell c2">寒</div>
+        <div class="cell cc">□</div>
+        <div class="cell c3">房</div>
+        <div class="cell c4">水</div>
+      </div>
+
+      <div class="qwords">
+        冷却 / 寒冷 / 冷房 / 冷水
+      </div>
+    </div>
+
+
+    <div class="q">
+      <div class="qhead">
+        <span>NODE 02</span>
+        <span>◆ 2</span>
+      </div>
+
+      <div class="cross">
+        <div class="cell c1">書</div>
+        <div class="cell c2">秘</div>
+        <div class="cell cc">□</div>
+        <div class="cell c3">酒</div>
+        <div class="cell c4">冷</div>
+      </div>
+
+      <div class="qwords">
+        蔵書 / 秘蔵 / 酒蔵 / 冷蔵
+      </div>
+    </div>
+
+
+    <div class="q">
+      <div class="qhead">
+        <span>NODE 03</span>
+        <span>◆ 7</span>
+      </div>
+
+      <div class="cross">
+        <div class="cell c1">車</div>
+        <div class="cell c2">倉</div>
+        <div class="cell cc">□</div>
+        <div class="cell c3">金</div>
+        <div class="cell c4">在</div>
+      </div>
+
+      <div class="qwords">
+        車庫 / 倉庫 / 金庫 / 在庫
+      </div>
+    </div>
+
+
+    <div class="q">
+      <div class="qhead">
+        <span>NODE 04</span>
+        <span>◆ 5</span>
+      </div>
+
+      <div class="cross">
+        <div class="cell c1">央</div>
+        <div class="cell c2">集</div>
+        <div class="cell cc">□</div>
+        <div class="cell c3">断</div>
+        <div class="cell c4">水</div>
+      </div>
+
+      <div class="qwords">
+        中央 / 集中 / 中断 / 水中
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="meta">
+
+    <div class="datehint">
+      初めて出会った日
+    </div>
+
+    <div class="blanks">
+      □ □ □
+    </div>
+
+    <div class="tiny">
+      の
+    </div>
+
+    <div class="tiny" style="margin-top:16px">
+      使われていない漢字
+    </div>
+
+    <div class="blanks" style="font-size:30px">
+      □
+    </div>
+
+    <div class="tiny">
+      を見よ
+    </div>
+
+  </div>
+
+
+  <div class="panel">
+
+    <label for="p1ans">
+      導き出した場所を入力
+    </label>
+
+    <input
+      id="p1ans"
+      autocomplete="off"
+      placeholder="場所を入力"
+    >
+
+    <button id="p1btn">
+      VERIFY
+    </button>
+
+    <div id="p1err" class="message"></div>
+
+  </div>
+
+</section>
+
+
+<!-- PUZZLE 02 -->
+
+<section id="p2" class="screen">
+
+  <div class="eyebrow">PUZZLE 02 // MEMORY LOG</div>
+
+  <h1 class="title">
+    MEMORY<br>SEQUENCE
+  </h1>
+
+  <p class="sub">
+    次の5つの場所について、<br>
+    <strong>
+      それぞれの場所での思い出を思い出しながら、<br>
+      一緒に行った順に並べよ。
+    </strong>
+  </p>
+
+  <div class="places">
+
+    <div class="place">
+      <span class="badge">A</span>
+      <span>水道橋</span>
+    </div>
+
+    <div class="place">
+      <span class="badge">B</span>
+      <span>溝の口</span>
+    </div>
+
+    <div class="place">
+      <span class="badge">C</span>
+      <span>白浜</span>
+    </div>
+
+    <div class="place">
+      <span class="badge">D</span>
+      <span>三河島</span>
+    </div>
+
+    <div class="place">
+      <span class="badge">E</span>
+      <span>池袋</span>
+    </div>
+
+  </div>
+
+
+  <div class="panel">
+
+    <label for="p2ans">
+      一緒に行った順（3文字）
+    </label>
+
+    <input
+      id="p2ans"
+      maxlength="3"
+      autocomplete="off"
+      placeholder="例：ABC"
+    >
+
+    <button id="p2btn">
+      VERIFY
+    </button>
+
+    <div id="p2err" class="message"></div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section id="p3" class="screen">
+
+  <div class="eyebrow">ACCESS RESULT</div>
+
+  <h1 class="title">
+    TARGET<br>IDENTIFIED
+  </h1>
+
+  <div class="panel">
+
+    <p class="sub">
+      導き出された場所：
+    </p>
+
+    <div class="finalclue">
+      「BED」の裏
+    </div>
+
+    <p class="note">
+      この画面の先には進む必要はありません。<br>
+      現実の場所を探してください。
+    </p>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<!-- ナゾ解明演出 -->
+
+<div id="nazoOverlay">
+
+  <div class="nazo-grid"></div>
+
+  <div class="nazo-content">
+
+    <div class="nazo-line"></div>
+
+    <div class="nazo-small">
+      SYSTEM MESSAGE
+    </div>
+
+    <div class="nazo-main">
+      ナゾ解明
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   基本設定
+========================= */
+
+const correctName = "3273";
+
+
+/* =========================
+   画面切り替え
+========================= */
+
+function show(id){
+
+  document
+    .querySelectorAll(".screen")
+    .forEach(s => s.classList.remove("active"));
+
+  const target = document.getElementById(id);
+
+  if(target){
+    target.classList.add("active");
+  }
+
+  window.scrollTo({
+    top:0,
+    behavior:"instant"
+  });
+}
+
+
+/* =========================
+   ナゾ解明演出
+========================= */
+
+function nazoKaiMei(nextScreen){
+
+  const overlay = document.getElementById("nazoOverlay");
+
+  overlay.classList.add("show");
+
+  /*
+   * 「ナゾ解明」が表示されてから
+   * 次の画面へ移動
+   */
+
+  setTimeout(() => {
+
+    show(nextScreen);
+
+    setTimeout(() => {
+      overlay.classList.remove("show");
+    }, 150);
+
+  }, 1500);
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+const loginInput = document.getElementById("name");
+const loginBtn = document.getElementById("loginBtn");
+const loginMsg = document.getElementById("loginErr");
+
+
+/*
+ * 数字以外を自動削除
+ * 最大4桁
+ */
+
+loginInput.addEventListener("input", () => {
+
+  loginInput.value =
+    loginInput.value
+      .replace(/[^0-9]/g,"")
+      .slice(0,4);
+
+  loginMsg.textContent = "";
+  loginMsg.className = "message";
+
+});
+
+
+/*
+ * 認証
+ */
+
+function login(){
+
+  const code = loginInput.value;
+
+  if(!/^\d{4}$/.test(code)){
+
+    loginMsg.textContent =
+      "4桁の数字を入力してください。";
+
+    loginMsg.className =
+      "message error";
+
+    return;
+  }
+
+
+  if(code === correctName){
+
+    loginMsg.textContent =
+      "ACCESS GRANTED";
+
+    loginMsg.className =
+      "message success";
+
+    document.getElementById("status").textContent =
+      "SECURE CHANNEL // ONLINE";
+
+
+    setTimeout(() => {
+
+      nazoKaiMei("p1");
+
+    },500);
+
+  }else{
+
+    loginMsg.textContent =
+      "ACCESS DENIED // CODE NOT RECOGNIZED";
+
+    loginMsg.className =
+      "message error";
+
+  }
+
+}
+
+
+/*
+ * Enterキー
+ */
+
+loginInput.addEventListener("keydown",(e)=>{
+
+  if(e.key === "Enter"){
+    login();
+  }
+
+});
+
+loginBtn.addEventListener("click",login);
+
+
+/* =========================
+   PUZZLE 01
+========================= */
+
+const p1Input = document.getElementById("p1ans");
+const p1Btn = document.getElementById("p1btn");
+const p1Msg = document.getElementById("p1err");
+
+
+function checkP1(){
+
+  const v =
+    p1Input.value
+      .trim()
+      .replace(/\s/g,"");
+
+
+  if(
+    v === "冷蔵庫の中" ||
+    v === "冷蔵庫"
+  ){
+
+    p1Msg.textContent =
+      "ANSWER CONFIRMED";
+
+    p1Msg.className =
+      "message success";
+
+
+    setTimeout(() => {
+
+      nazoKaiMei("p2");
+
+    },450);
+
+
+  }else{
+
+    p1Msg.textContent =
+      "SIGNAL ERROR // 導き出した場所をもう一度確認してください。";
+
+    p1Msg.className =
+      "message error";
+
+  }
+
+}
+
+p1Btn.addEventListener("click",checkP1);
+
+p1Input.addEventListener("keydown",(e)=>{
+
+  if(e.key === "Enter"){
+    checkP1();
+  }
+
+});
+
+
+/* =========================
+   PUZZLE 02
+========================= */
+
+const p2Input = document.getElementById("p2ans");
+const p2Btn = document.getElementById("p2btn");
+const p2Msg = document.getElementById("p2err");
+
+
+/*
+ * 小文字を大文字へ変換
+ */
+
+p2Input.addEventListener("input",()=>{
+
+  p2Input.value =
+    p2Input.value
+      .toUpperCase()
+      .replace(/[^A-E]/g,"")
+      .slice(0,3);
+
+  p2Msg.textContent = "";
+  p2Msg.className = "message";
+
+});
+
+
+function checkP2(){
+
+  const v =
+    p2Input.value
+      .trim()
+      .toUpperCase();
+
+
+  if(v === "BED"){
+
+    p2Msg.textContent =
+      "SEQUENCE CONFIRMED";
+
+    p2Msg.className =
+      "message success";
+
+
+    setTimeout(() => {
+
+      nazoKaiMei("p3");
+
+    },450);
+
+
+  }else{
+
+    p2Msg.textContent =
+      "SEQUENCE ERROR // 思い出をたどって並べ直してください。";
+
+    p2Msg.className =
+      "message error";
+
+  }
+
+}
+
+p2Btn.addEventListener("click",checkP2);
+
+p2Input.addEventListener("keydown",(e)=>{
+
+  if(e.key === "Enter"){
+    checkP2();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
