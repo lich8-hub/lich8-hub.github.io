@@ -212,7 +212,7 @@ button:active{
 .q-grid{
     display:grid;
     grid-template-columns:1fr 70px 1fr;
-    grid-template-rows:48px 70px 48px;
+    grid-template-rows:55px 70px 55px;
     align-items:center;
     justify-items:center;
     position:relative;
@@ -221,6 +221,8 @@ button:active{
 .char{
     font-size:24px;
     color:#bbb;
+    position:relative;
+    z-index:1;
 }
 
 .center{
@@ -235,6 +237,8 @@ button:active{
     font-size:28px;
     color:#fff;
     background:#050505;
+    position:relative;
+    z-index:2;
 }
 
 .top{
@@ -257,35 +261,40 @@ button:active{
     grid-row:3;
 }
 
-/* 読む方向の矢印 */
+/* =========================
+   読む方向の矢印
+   漢字と重ならないよう調整
+========================= */
 
 .arrow{
     position:absolute;
     color:#666;
-    font-size:16px;
+    font-size:15px;
+    line-height:1;
     pointer-events:none;
+    z-index:3;
 }
 
 .arrow-top{
-    top:2px;
+    top:6px;
     left:50%;
     transform:translateX(-50%);
 }
 
 .arrow-right{
-    right:4px;
+    right:9px;
     top:50%;
     transform:translateY(-50%);
 }
 
 .arrow-bottom{
-    bottom:2px;
+    bottom:6px;
     left:50%;
     transform:translateX(-50%);
 }
 
 .arrow-left{
-    left:4px;
+    left:9px;
     top:50%;
     transform:translateY(-50%);
 }
@@ -308,23 +317,21 @@ button:active{
     margin-bottom:22px;
 }
 
+/* 初めて出会った日 */
+
+.first-meet-title{
+    font-size:13px;
+    color:#aaa;
+    letter-spacing:2px;
+    margin-bottom:18px;
+}
+
 .meta-row{
     display:flex;
     justify-content:center;
     align-items:center;
-    gap:10px;
+    gap:12px;
     flex-wrap:nowrap;
-}
-
-.meta-number{
-    font-size:28px;
-    color:#fff;
-    font-weight:bold;
-}
-
-.meta-arrow{
-    color:#666;
-    font-size:20px;
 }
 
 .meta-question{
@@ -557,16 +564,12 @@ button:active{
     }
 
     .meta-row{
-        gap:6px;
+        gap:8px;
     }
 
     .meta-question{
         width:42px;
         height:42px;
-    }
-
-    .meta-number{
-        font-size:24px;
     }
 }
 
@@ -852,49 +855,23 @@ button:active{
 
 
         <!-- =========================================
-             数字から漢字を導く
+             初めて出会った日
         ========================================== -->
 
         <div class="instruction">
 
-            <div class="meta-title">
-                導き出した数字を使え
+            <div class="first-meet-title">
+                初めて出会った日
             </div>
 
             <div class="meta-row">
 
-                <div class="meta-number">
-                    6
-                </div>
-
-                <div class="meta-arrow">
-                    →
-                </div>
-
                 <div class="meta-question">
                     □
                 </div>
 
-
-                <div class="meta-number">
-                    2
-                </div>
-
-                <div class="meta-arrow">
-                    →
-                </div>
-
                 <div class="meta-question">
                     □
-                </div>
-
-
-                <div class="meta-number">
-                    7
-                </div>
-
-                <div class="meta-arrow">
-                    →
                 </div>
 
                 <div class="meta-question">
@@ -1141,10 +1118,6 @@ function nazoKaiMei(){
     const overlay =
         document.getElementById("nazoOverlay");
 
-    /*
-     * 最初は「ナゾ解明」
-     */
-
     overlay.innerHTML = `
         <div class="system-message">
             SYSTEM MESSAGE
@@ -1156,12 +1129,6 @@ function nazoKaiMei(){
     `;
 
     overlay.classList.add("show");
-
-
-    /*
-     * 1.5秒後に
-     * 「冷蔵庫を開けろ！」へ変更
-     */
 
     setTimeout(function(){
 
@@ -1264,17 +1231,6 @@ function checkPuzzle1(){
             .replace(/\s/g,"")
             .replace(/　/g,"");
 
-
-    /*
-     * 正解
-     *
-     * 冷蔵庫の中
-     *
-     * または
-     *
-     * 冷蔵庫
-     */
-
     if(
         value === "冷蔵庫の中" ||
         value === "冷蔵庫"
@@ -1327,7 +1283,6 @@ function checkPuzzle2(){
             .slice(0,3);
 
     input.value = value;
-
 
     if(value === "BED"){
 
