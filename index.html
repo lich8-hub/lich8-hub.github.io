@@ -97,10 +97,6 @@ body{
     margin:7px 0;
 }
 
-.command{
-    color:#aaa;
-}
-
 .message{
     margin:25px 0;
     line-height:1.9;
@@ -262,6 +258,7 @@ button:active{
 }
 
 /* 読む方向の矢印 */
+
 .arrow{
     position:absolute;
     color:#666;
@@ -293,6 +290,10 @@ button:active{
     transform:translateY(-50%);
 }
 
+/* =========================
+   META PUZZLE
+========================= */
+
 .instruction{
     margin-top:35px;
     border-top:1px solid #292929;
@@ -300,43 +301,25 @@ button:active{
     text-align:center;
 }
 
-.datehint{
-    font-size:11px;
-    color:#777;
-    letter-spacing:2px;
-    margin-bottom:10px;
-}
-
-.date{
-    font-size:30px;
-    letter-spacing:7px;
-    color:#fff;
-    margin-bottom:18px;
-}
-
-.meta-text{
+.meta-title{
     font-size:13px;
     color:#aaa;
-    margin-bottom:14px;
+    letter-spacing:2px;
+    margin-bottom:22px;
 }
 
 .meta-row{
     display:flex;
     justify-content:center;
     align-items:center;
-    gap:18px;
-    flex-wrap:wrap;
+    gap:10px;
+    flex-wrap:nowrap;
 }
 
-.meta-box{
-    width:48px;
-    height:48px;
-    border:1px solid #777;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
+.meta-number{
+    font-size:28px;
     color:#fff;
+    font-weight:bold;
 }
 
 .meta-arrow{
@@ -344,35 +327,47 @@ button:active{
     font-size:20px;
 }
 
+.meta-question{
+    width:48px;
+    height:48px;
+    border:1px solid #777;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    color:#777;
+    background:#050505;
+}
+
 .unused{
-    margin-top:28px;
+    margin-top:32px;
 }
 
 .tiny{
     font-size:10px;
     color:#666;
     letter-spacing:2px;
-    margin-bottom:8px;
+    margin-bottom:10px;
 }
 
-.final-phrase{
+.unused-box{
+    width:48px;
+    height:48px;
+    border:1px solid #777;
     display:flex;
-    justify-content:center;
     align-items:center;
-    gap:10px;
-    margin-top:20px;
-    flex-wrap:nowrap;
-    white-space:nowrap;
+    justify-content:center;
+    font-size:24px;
+    color:#777;
+    margin:0 auto;
 }
 
-.final-phrase span{
-    font-size:25px;
-    color:#fff;
-}
-
-.final-phrase .small{
-    font-size:16px;
-    color:#aaa;
+.answer-instruction{
+    margin-top:30px;
+    color:#777;
+    font-size:11px;
+    line-height:1.8;
+    text-align:center;
 }
 
 /* =========================
@@ -412,12 +407,6 @@ button:active{
     color:#ddd;
 }
 
-.location-note{
-    font-size:10px;
-    color:#666;
-    margin-left:auto;
-}
-
 /* =========================
    PUZZLE 3
 ========================= */
@@ -450,7 +439,7 @@ button:active{
 }
 
 /* =========================
-   NAZO KAImei OVERLAY
+   NAZO KAI MEI OVERLAY
 ========================= */
 
 #nazoOverlay{
@@ -494,10 +483,12 @@ button:active{
         opacity:0;
         transform:scale(.7);
     }
+
     60%{
         opacity:1;
         transform:scale(1.1);
     }
+
     100%{
         opacity:1;
         transform:scale(1);
@@ -505,14 +496,77 @@ button:active{
 }
 
 @keyframes blink{
-    0%,100%{opacity:.3}
-    50%{opacity:1}
+    0%,100%{
+        opacity:.3;
+    }
+
+    50%{
+        opacity:1;
+    }
+}
+
+/* =========================
+   冷蔵庫を開けろ
+========================= */
+
+.next-location{
+    text-align:center;
+    color:#fff;
+    padding:20px;
+}
+
+.next-location-sub{
+    font-size:13px;
+    color:#666;
+    letter-spacing:3px;
+    margin-bottom:25px;
+}
+
+.next-location-main{
+    font-size:32px;
+    font-weight:bold;
+    letter-spacing:5px;
+    text-shadow:
+        0 0 8px #fff,
+        0 0 25px rgba(255,255,255,.5);
+    animation:locationIn .8s ease-out forwards;
+}
+
+@keyframes locationIn{
+    0%{
+        opacity:0;
+        transform:scale(.8);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
 }
 
 @media(max-width:500px){
+
     .nazo{
         font-size:38px;
         letter-spacing:7px;
+    }
+
+    .next-location-main{
+        font-size:28px;
+        letter-spacing:4px;
+    }
+
+    .meta-row{
+        gap:6px;
+    }
+
+    .meta-question{
+        width:42px;
+        height:42px;
+    }
+
+    .meta-number{
+        font-size:24px;
     }
 }
 
@@ -532,11 +586,14 @@ button:active{
 
 <body>
 
+
 <!-- =========================================
      LOGIN
+     ※認証画面は変更なし
 ========================================= -->
 
 <section id="login" class="screen active">
+
     <div class="container">
 
         <div class="header">
@@ -595,6 +652,7 @@ button:active{
         </div>
 
     </div>
+
 </section>
 
 
@@ -603,6 +661,7 @@ button:active{
 ========================================= -->
 
 <section id="puzzle1" class="screen">
+
     <div class="container">
 
         <div class="header">
@@ -615,25 +674,44 @@ button:active{
         </div>
 
         <div class="section-subtitle">
-            4つの漢字を解き、指示に従え
+            4つの漢字を解き、数字と対応させよ
         </div>
+
 
         <div class="wadoka">
 
-            <!-- 中 → 5 -->
+
+            <!-- =====================
+                 中 → 5
+            ====================== -->
+
             <div class="question">
 
-                <div class="q-number">5</div>
+                <div class="q-number">
+                    5
+                </div>
 
                 <div class="q-grid">
 
-                    <div class="char top">央</div>
-                    <div class="char left">集</div>
+                    <div class="char top">
+                        央
+                    </div>
 
-                    <div class="center">□</div>
+                    <div class="char left">
+                        集
+                    </div>
 
-                    <div class="char right">断</div>
-                    <div class="char bottom">水</div>
+                    <div class="center">
+                        □
+                    </div>
+
+                    <div class="char right">
+                        断
+                    </div>
+
+                    <div class="char bottom">
+                        水
+                    </div>
 
                     <div class="arrow arrow-top">↓</div>
                     <div class="arrow arrow-right">←</div>
@@ -641,23 +719,41 @@ button:active{
                     <div class="arrow arrow-left">→</div>
 
                 </div>
+
             </div>
 
 
-            <!-- 冷 → 6 -->
+            <!-- =====================
+                 冷 → 6
+            ====================== -->
+
             <div class="question">
 
-                <div class="q-number">6</div>
+                <div class="q-number">
+                    6
+                </div>
 
                 <div class="q-grid">
 
-                    <div class="char top">却</div>
-                    <div class="char left">寒</div>
+                    <div class="char top">
+                        却
+                    </div>
 
-                    <div class="center">□</div>
+                    <div class="char left">
+                        寒
+                    </div>
 
-                    <div class="char right">房</div>
-                    <div class="char bottom">水</div>
+                    <div class="center">
+                        □
+                    </div>
+
+                    <div class="char right">
+                        房
+                    </div>
+
+                    <div class="char bottom">
+                        水
+                    </div>
 
                     <div class="arrow arrow-top">↓</div>
                     <div class="arrow arrow-right">←</div>
@@ -665,23 +761,41 @@ button:active{
                     <div class="arrow arrow-left">→</div>
 
                 </div>
+
             </div>
 
 
-            <!-- 蔵 → 2 -->
+            <!-- =====================
+                 蔵 → 2
+            ====================== -->
+
             <div class="question">
 
-                <div class="q-number">2</div>
+                <div class="q-number">
+                    2
+                </div>
 
                 <div class="q-grid">
 
-                    <div class="char top">書</div>
-                    <div class="char left">秘</div>
+                    <div class="char top">
+                        書
+                    </div>
 
-                    <div class="center">□</div>
+                    <div class="char left">
+                        秘
+                    </div>
 
-                    <div class="char right">酒</div>
-                    <div class="char bottom">冷</div>
+                    <div class="center">
+                        □
+                    </div>
+
+                    <div class="char right">
+                        酒
+                    </div>
+
+                    <div class="char bottom">
+                        冷
+                    </div>
 
                     <div class="arrow arrow-top">↓</div>
                     <div class="arrow arrow-right">←</div>
@@ -689,23 +803,41 @@ button:active{
                     <div class="arrow arrow-left">→</div>
 
                 </div>
+
             </div>
 
 
-            <!-- 庫 → 7 -->
+            <!-- =====================
+                 庫 → 7
+            ====================== -->
+
             <div class="question">
 
-                <div class="q-number">7</div>
+                <div class="q-number">
+                    7
+                </div>
 
                 <div class="q-grid">
 
-                    <div class="char top">車</div>
-                    <div class="char left">倉</div>
+                    <div class="char top">
+                        車
+                    </div>
 
-                    <div class="center">□</div>
+                    <div class="char left">
+                        倉
+                    </div>
 
-                    <div class="char right">金</div>
-                    <div class="char bottom">在</div>
+                    <div class="center">
+                        □
+                    </div>
+
+                    <div class="char right">
+                        金
+                    </div>
+
+                    <div class="char bottom">
+                        在
+                    </div>
 
                     <div class="arrow arrow-top">↓</div>
                     <div class="arrow arrow-right">←</div>
@@ -713,45 +845,61 @@ button:active{
                     <div class="arrow arrow-left">→</div>
 
                 </div>
+
             </div>
 
         </div>
 
 
-        <!-- META -->
+        <!-- =========================================
+             数字から漢字を導く
+        ========================================== -->
+
         <div class="instruction">
 
-            <div class="datehint">
-                初めて出会った日
-            </div>
-
-            <div class="date">
-                6 / 27
-            </div>
-
-            <div class="meta-text">
-                数字を使って、対応する漢字を順番に選べ
+            <div class="meta-title">
+                導き出した数字を使え
             </div>
 
             <div class="meta-row">
 
-                <div class="meta-box">6</div>
+                <div class="meta-number">
+                    6
+                </div>
 
-                <div class="meta-arrow">→</div>
+                <div class="meta-arrow">
+                    →
+                </div>
 
-                <div class="meta-box">?</div>
+                <div class="meta-question">
+                    □
+                </div>
 
-                <div class="meta-box">2</div>
 
-                <div class="meta-arrow">→</div>
+                <div class="meta-number">
+                    2
+                </div>
 
-                <div class="meta-box">?</div>
+                <div class="meta-arrow">
+                    →
+                </div>
 
-                <div class="meta-box">7</div>
+                <div class="meta-question">
+                    □
+                </div>
 
-                <div class="meta-arrow">→</div>
 
-                <div class="meta-box">?</div>
+                <div class="meta-number">
+                    7
+                </div>
+
+                <div class="meta-arrow">
+                    →
+                </div>
+
+                <div class="meta-question">
+                    □
+                </div>
 
             </div>
 
@@ -762,29 +910,29 @@ button:active{
                     使われていない漢字
                 </div>
 
-                <div class="meta-box" style="margin:0 auto;">
-                    ?
+                <div class="unused-box">
+                    □
                 </div>
 
             </div>
 
 
-            <div class="final-phrase">
-                <span>冷</span>
-                <span>蔵</span>
-                <span>庫</span>
-                <span class="small">の</span>
-                <span>中</span>
-                <span class="small">を見よ</span>
+            <div class="answer-instruction">
+                4つの漢字を使って、<br>
+                次に向かう場所を導き出せ。
             </div>
 
         </div>
 
 
+        <!-- =========================================
+             答え入力
+        ========================================== -->
+
         <div class="terminal" style="margin-top:35px;">
 
             <div class="terminal-title">
-                FINAL ANSWER
+                ANSWER
             </div>
 
             <input
@@ -802,16 +950,20 @@ button:active{
 
         </div>
 
+
         <div class="footer">
             PUZZLE 01 / END
         </div>
 
     </div>
+
 </section>
 
 
 <!-- =========================================
      PUZZLE 2
+     ※QRからアクセスするページとは別。
+     既存の構成を維持
 ========================================= -->
 
 <section id="puzzle2" class="screen">
@@ -827,7 +979,7 @@ button:active{
             MEMORY
         </div>
 
-        <div class="message" style="text-align:center;">
+        <div class="message">
             次の5つの場所について、<br>
             それぞれの場所での思い出を思い出しながら、<br>
             一緒に行った順に並べよ。
@@ -934,7 +1086,7 @@ button:active{
 
 
 <!-- =========================================
-     NAZO KAI MEI
+     NAZO KAI MEI OVERLAY
 ========================================= -->
 
 <div id="nazoOverlay">
@@ -965,9 +1117,11 @@ const correctName = "3273";
 
 function showScreen(id){
 
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
+    document.querySelectorAll(".screen").forEach(
+        screen => {
+            screen.classList.remove("active");
+        }
+    );
 
     document.getElementById(id).classList.add("active");
 
@@ -982,21 +1136,51 @@ function showScreen(id){
    NAZO KAI MEI
 ========================================= */
 
-function nazoKaiMei(nextScreen){
+function nazoKaiMei(){
 
-    const overlay = document.getElementById("nazoOverlay");
+    const overlay =
+        document.getElementById("nazoOverlay");
+
+    /*
+     * 最初は「ナゾ解明」
+     */
+
+    overlay.innerHTML = `
+        <div class="system-message">
+            SYSTEM MESSAGE
+        </div>
+
+        <div class="nazo">
+            ナゾ解明
+        </div>
+    `;
 
     overlay.classList.add("show");
 
-    setTimeout(() => {
 
-        overlay.classList.remove("show");
+    /*
+     * 1.5秒後に
+     * 「冷蔵庫を開けろ！」へ変更
+     */
 
-        if(nextScreen){
-            showScreen(nextScreen);
-        }
+    setTimeout(function(){
+
+        overlay.innerHTML = `
+            <div class="next-location">
+
+                <div class="next-location-sub">
+                    NEXT LOCATION
+                </div>
+
+                <div class="next-location-main">
+                    冷蔵庫を開けろ！
+                </div>
+
+            </div>
+        `;
 
     },1500);
+
 }
 
 
@@ -1006,22 +1190,28 @@ function nazoKaiMei(nextScreen){
 
 function login(){
 
-    const input = document.getElementById("name");
-    const msg = document.getElementById("loginMsg");
+    const input =
+        document.getElementById("name");
 
-    const value = input.value;
+    const msg =
+        document.getElementById("loginMsg");
+
+    const value =
+        input.value;
 
     if(value === correctName){
 
         msg.textContent = "";
 
-        nazoKaiMei("puzzle1");
+        showScreen("puzzle1");
 
     }else{
 
-        msg.textContent = "認証に失敗しました。もう一度入力してください。";
+        msg.textContent =
+            "認証に失敗しました。もう一度入力してください。";
 
         input.value = "";
+
         input.focus();
 
     }
@@ -1030,24 +1220,31 @@ function login(){
 
 /* 数字以外を入力できないようにする */
 
-document.getElementById("name").addEventListener("input", function(){
+document.getElementById("name").addEventListener(
+    "input",
+    function(){
 
-    this.value = this.value
-        .replace(/[^0-9]/g,"")
-        .slice(0,4);
+        this.value =
+            this.value
+                .replace(/[^0-9]/g,"")
+                .slice(0,4);
 
-});
+    }
+);
 
 
 /* Enterでログイン */
 
-document.getElementById("name").addEventListener("keydown",function(e){
+document.getElementById("name").addEventListener(
+    "keydown",
+    function(e){
 
-    if(e.key === "Enter"){
-        login();
+        if(e.key === "Enter"){
+            login();
+        }
+
     }
-
-});
+);
 
 
 /* =========================================
@@ -1056,36 +1253,59 @@ document.getElementById("name").addEventListener("keydown",function(e){
 
 function checkPuzzle1(){
 
-    const input = document.getElementById("answer1");
-    const msg = document.getElementById("puzzle1Msg");
+    const input =
+        document.getElementById("answer1");
 
-    const value = input.value
-        .replace(/\s/g,"")
-        .replace(/　/g,"");
+    const msg =
+        document.getElementById("puzzle1Msg");
 
-    if(value === "冷蔵庫の中" || value === "冷蔵庫"){
+    const value =
+        input.value
+            .replace(/\s/g,"")
+            .replace(/　/g,"");
+
+
+    /*
+     * 正解
+     *
+     * 冷蔵庫の中
+     *
+     * または
+     *
+     * 冷蔵庫
+     */
+
+    if(
+        value === "冷蔵庫の中" ||
+        value === "冷蔵庫"
+    ){
 
         msg.textContent = "";
 
-        nazoKaiMei(null);
+        nazoKaiMei();
 
     }else{
 
-        msg.textContent = "まだ答えが違うようです。";
+        msg.textContent =
+            "まだ答えが違うようです。";
 
     }
+
 }
 
 
-/* EnterでPuzzle1 */
+/* EnterでPuzzle 1 */
 
-document.getElementById("answer1").addEventListener("keydown",function(e){
+document.getElementById("answer1").addEventListener(
+    "keydown",
+    function(e){
 
-    if(e.key === "Enter"){
-        checkPuzzle1();
+        if(e.key === "Enter"){
+            checkPuzzle1();
+        }
+
     }
-
-});
+);
 
 
 /* =========================================
@@ -1094,39 +1314,49 @@ document.getElementById("answer1").addEventListener("keydown",function(e){
 
 function checkPuzzle2(){
 
-    const input = document.getElementById("answer2");
-    const msg = document.getElementById("puzzle2Msg");
+    const input =
+        document.getElementById("answer2");
 
-    const value = input.value
-        .toUpperCase()
-        .replace(/[^A-E]/g,"")
-        .slice(0,3);
+    const msg =
+        document.getElementById("puzzle2Msg");
+
+    const value =
+        input.value
+            .toUpperCase()
+            .replace(/[^A-E]/g,"")
+            .slice(0,3);
 
     input.value = value;
+
 
     if(value === "BED"){
 
         msg.textContent = "";
 
-        nazoKaiMei("puzzle3");
+        showScreen("puzzle3");
 
     }else{
 
-        msg.textContent = "順番をもう一度考えてみよう。";
+        msg.textContent =
+            "順番をもう一度考えてみよう。";
 
     }
+
 }
 
 
-/* EnterでPuzzle2 */
+/* EnterでPuzzle 2 */
 
-document.getElementById("answer2").addEventListener("keydown",function(e){
+document.getElementById("answer2").addEventListener(
+    "keydown",
+    function(e){
 
-    if(e.key === "Enter"){
-        checkPuzzle2();
+        if(e.key === "Enter"){
+            checkPuzzle2();
+        }
+
     }
-
-});
+);
 
 </script>
 
